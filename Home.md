@@ -221,11 +221,11 @@ Zuul uses a range of different types of filters that enables us to quickly apply
 **Consul :**
 Consul is a tool for discovering and configuring services in your infrastructure.
 It provides several key features:
-
+```
 •	Service Discovery: Clients of Consul can provide a service, such as api or mysql, and other clients can use Consul to discover providers of a given service. Using either DNS or HTTP, applications can easily find the services they depend upon.
 •	Health Checking: Consul clients can provide any number of health checks, either associated with a given service ("is the webserver returning 200 OK"), or with the local node ("is memory utilization below 90%"). This information can be used by an operator to monitor cluster health, and it is used by the service discovery components to route traffic away from unhealthy hosts.
 •	KV Store: Applications can make use of Consul's hierarchical key/value store for any number of purposes, including dynamic configuration, feature flagging, coordination, leader election, and more. The simple HTTP API makes it easy to use.
-
+```
 **Spring Cloud Security:**
 
 The application setup uses Spring cloud security for OAuth 2 authentication of api calls.
