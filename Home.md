@@ -1,7 +1,7 @@
 ###                                              @Config Annotation
 
 ```
-**@Config(url="/pageAddEditGoal/tileEditGoal/sectionEditGoal/goalDetailsForm/_nav?pageId=pageCarePlanSummary")**          
+@Config(url="/pageAddEditGoal/tileEditGoal/sectionEditGoal/goalDetailsForm/_nav?pageId=pageCarePlanSummary")**          
 @Button(type = Button.Type.PLAIN)                                                                                          
 private String cancel;
 ```
@@ -32,7 +32,7 @@ Name	    Type	Default	Description
 values	   Config[]		
 ```
 ```
-**@Configs({ @Config(url="~/client/org_name/_update"), @Config(url="~/client/org_name/_process?fn=_set&amp;url=/p/cmcase/_search?fn=query&amp;where=cmcase.patientReferred.firstName.eq('&amp;lt;!/.m/patientReferred/firstName!&amp;gt;').and(cmcase.patientReferred.lastName.eq('&amp;lt;!/.m/patientReferred/lastName!&amp;gt;'))"), @Config(url="~/client/org_name/_nav?pageId=vpAdvancedCaseSearch") })**                                                                          
+@Configs({ @Config(url="~/client/org_name/_update"), @Config(url="~/client/org_name/_process?fn=_set&amp;url=/p/cmcase/_search?fn=query&amp;where=cmcase.patientReferred.firstName.eq('&amp;lt;!/.m/patientReferred/firstName!&amp;gt;').and(cmcase.patientReferred.lastName.eq('&amp;lt;!/.m/patientReferred/lastName!&amp;gt;'))"), @Config(url="~/client/org_name/_nav?pageId=vpAdvancedCaseSearch") })                                                                          
  @Button(type=Button.Type.PRIMARY, formReset=false)                                                                                                                                              
 private String submit;
 ```
@@ -209,15 +209,15 @@ If the requirement is to get the count of records that have a start date as toda
 Zuul acts as an API gateway or Edge service. It receives all the requests coming from the UI(Angular App) and then delegates the requests to internal microservices. So, we have to create a brand new microservice which is Zuul-enabled, and this service sits on top of all other microservices. It acts as an Edge service or client-facing service. Its Service API should be exposed to the client/UI. The client calls this service as a proxy for an internal microservice, then this service delegates the request to the appropriate service.
 
 Zuul uses a range of different types of filters that enables us to quickly apply functionality to our edge service. These filters help us perform the following functions: 
-
-•	Authentication and Security: identifying authentication requirements for each resource.
+```
+•	Authentication and Security: identifying authentication requirements for each resource.                              
 •	Insights and Monitoring: tracking meaningful data and statistics.
 •	Dynamic Routing: dynamically routing requests to different backend..
 •	Stress Testing: gradually increasing the traffic.
 •	Load Shedding: allocating capacity for each type of request and dropping requests.
 •	Static Response handling: building some responses directly.
 •	Multiregion Resiliency: routing requests across AWS regions.
-
+```
 **Consul :**
 Consul is a tool for discovering and configuring services in your infrastructure.
 It provides several key features:
