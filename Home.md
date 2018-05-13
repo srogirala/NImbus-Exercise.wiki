@@ -1,10 +1,10 @@
 ###                                              @Config Annotation
 
-
+```
 **@Config(url="/pageAddEditGoal/tileEditGoal/sectionEditGoal/goalDetailsForm/_nav?pageId=pageCarePlanSummary")**          
 @Button(type = Button.Type.PLAIN)                                                                                          
 private String cancel;
-
+```
 A class with @Config annotation is used to perform an action on button click. In most cases, the action is to retrieve values via HTTP Rest calls from database (MongoDB), and display on the web page.                                           
 In the example shown above, when the button is clicked, the control will be navigated to the specified url.               
 nav is the http call for navigation.  
@@ -20,22 +20,22 @@ The possible Actions are: -
 •	process for custom process/ work-flow definitions 
                                                                  
 Given an Action, @Config can be used to configure BPM function handler.
-
+```
 @Config(url="/p/patient:&amp;lt;!/.m/id!&amp;gt;/_process?fn=_set")
-
+```
 In the example above, process is the Action and set is the Function Handler we have configured to execute as a part of this @Config configuration.
 
 
 **Configs**                                                                                                                  
-
+```
 Name	    Type	Default	Description                                                                                                                                                                        
 values	   Config[]		
-
-
+```
+```
 **@Configs({ @Config(url="~/client/org_name/_update"), @Config(url="~/client/org_name/_process?fn=_set&amp;url=/p/cmcase/_search?fn=query&amp;where=cmcase.patientReferred.firstName.eq('&amp;lt;!/.m/patientReferred/firstName!&amp;gt;').and(cmcase.patientReferred.lastName.eq('&amp;lt;!/.m/patientReferred/lastName!&amp;gt;'))"), @Config(url="~/client/org_name/_nav?pageId=vpAdvancedCaseSearch") })**                                                                          
  @Button(type=Button.Type.PRIMARY, formReset=false)                                                                                                                                              
 private String submit;
-
+```
 @Configs is a collection of configuration calls. Multiple calls to the database can be made simultaneously using @Configs, where each call will be represented by @Config.
 
 As shown in the example, when the submit button is clicked, three http calls that are being made viz. update, process, and navigation.
@@ -43,15 +43,15 @@ As shown in the example, when the submit button is clicked, three http calls tha
 **ConfigConditional:**
 
 ConfigConditional is an extension capability provided by the framework. The annotation is used to conditionally execute @Config calls based on a SPel based condition. This annotation can be triggered for multiple events. Framework provides default event handling for this annotation on StateChange.
-
+```
 @ConfigConditional( when = "state == 'Completed'", config = {                                                              
 @Config(url="&amp;lt;!#this!&amp;gt;/../state/_update?rawpayload=\"Closed\""), @Config(url="/p/dashboard/_get") })             
 private String status;
-
+```
 In the above example , whenever there is state change of status and the status is changed to Completed, the Configs will be executed.
 
 ## 
-###                                                        QUERY DSL
+###                                                        **QUERY DSL**
 Querydsl is an extensive Java framework, which helps with creating and running type-safe queries in a domain specific language that is similar to SQL.                                                                                          
 Query DSL supports JPA, JDO, JDBC, Lucene, Hibernate Search, MongoDB, Collections and RDFBean as backends.                
 Required dependencies in Maven :                                                                                          
@@ -104,47 +104,49 @@ public class Person {
 
 First – QPerson has a default instance variable which can be accessed as a static field:
 
-1	QPerson person = QPerson.person;
+```
+QPerson person = QPerson.person;
+```
 
 Alternatively you can define your own Person variables like this:
-
+```
 QPerson person = new QPerson("Erich", "Gamma");
-
-**Build Query Using JPAQuery :: **
+```
+**Build Query Using JPAQuery:**
 
 JPAQuery query = new JPAQuery(entityManager);
 
 Here entityManager is a JPA EntityManager.
 
 **To retrieve all the persons with the first name “Ogirala” :**
-
+```
 QPerson person = QPerson.person;                                                                                          
 List<Person> persons = query.from(person).where(person.firstName.eq("Ogirala")).list(person);
-
+```
  The from call defines the query source and projection, the where part defines the filter and list tells Querydsl to return all matched elements.
 
 We can also use multiple filters:
-
+```
 query.from(person).where(person.firstName.eq("Subbu"), person.surname.eq("Ogirala"));
 
  Or:
 
 query.from(person).where(person.firstName.eq("Subbu").and(person.surname.eq("Ogirala")));
-
+```
 **To order results in descending order by the surname field:**
-
+```
 QPerson person = QPerson.person;                                                                                          
 List<Person> persons = query.from(person)                                                                                    
     .where(person.firstname.eq(firstname))                                                                                  
     .orderBy(person.surname.desc())                                                                                               
     .list(person);                                                                                                         
-
+```
 **To get Max age from Person:**
-
+```
 QPerson person = QPerson.person;                                                                                            
 int maxAge = query.from(person).list(person.age.max()).get(0);
 
-
+```
 ## **Nimbus Search Filtering:**   
                                                                                                  
 Nimbus uses query dsl syntax to construct filtering queries. The framework uses groovy parser to parse the criteria and replace with the required domain name from the library.
@@ -168,29 +170,35 @@ public class Test extends IdString{
         private LocalDate startDate;
 }
 ```
-Criteria
+Criteria:
+
 If the requirement is to search for all records that have age between 18 and 21, the criteria will be as below
-
+```
 &criteria=testdsl.age.between(1,11)
+```
 
-
-If the requirement is to search for records those have names beginning with 'a' and age between 18 and 21, the criteria is as below :                                                                                                                                                                                                                                  
+If the requirement is to search for records those have names beginning with 'a' and age between 18 and 21, the criteria is as below :   
+```                                                                                                                                                                                                                               
 &criteria=testdsl.age.between(18,21).and(testdsl.name.startsWith('a'))
-
-If the requirement is to search for records those have names beginning with 'a' or age between 18 and 21, the criteria is as below:                                                                                                                                                                                                                                  
+```
+If the requirement is to search for records those have names beginning with 'a' or age between 18 and 21, the criteria is as below:          
+```                                                                                                                                                                                                                        
 &criteria=testdsl.age.between(18,21).or(testdsl.name.startsWith('a'))
-
+```
 If the requirement is to search for records that have a start date as today’s date, the criteria is as below:              
+```
 &criteria=testdsl.startDate.eq(todaydate)
-
+```
 Please note that 'todaydate' is a keyword that is used by framework’s groovy parser to parse it to actual date.
 
 **Projection**
 
 The framework provides for support for certain projections.                                                                   
 If the requirement is to get the count of records that have a start date as today’s date, the criteria is as below
-
+```
 &criteria=testdsl.startDate.eq(todaydate)&projection=count
+```
+
 ## 
 
 ###  Application Setup Infrastructure
@@ -210,8 +218,7 @@ Zuul uses a range of different types of filters that enables us to quickly apply
 •	Static Response handling: building some responses directly.
 •	Multiregion Resiliency: routing requests across AWS regions.
 
-
-### **Consul :**
+**Consul :**
 Consul is a tool for discovering and configuring services in your infrastructure.
 It provides several key features:
 
@@ -219,7 +226,7 @@ It provides several key features:
 •	Health Checking: Consul clients can provide any number of health checks, either associated with a given service ("is the webserver returning 200 OK"), or with the local node ("is memory utilization below 90%"). This information can be used by an operator to monitor cluster health, and it is used by the service discovery components to route traffic away from unhealthy hosts.
 •	KV Store: Applications can make use of Consul's hierarchical key/value store for any number of purposes, including dynamic configuration, feature flagging, coordination, leader election, and more. The simple HTTP API makes it easy to use.
 
-### Spring Cloud Security : 
+**Spring Cloud Security:**
 
 The application setup uses Spring cloud security for OAuth 2 authentication of api calls.
 OAuth client  sends authentication request to OAuth2 server(Spring cloud security).
