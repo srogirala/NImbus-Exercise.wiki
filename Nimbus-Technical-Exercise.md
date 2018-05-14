@@ -206,7 +206,7 @@ If the requirement is to get the count of records that have a start date as toda
 
 ![Application-SetUp](http://oi63.tinypic.com/242c221.jpg)
 
-**ZUUL :**
+**Zuul :**
 Zuul acts as an API gateway or Edge service. It receives all the requests coming from the UI(Angular App) and then delegates the requests to internal microservices. So, we have to create a brand new microservice which is Zuul-enabled, and this service sits on top of all other microservices. It acts as an Edge service or client-facing service. Its Service API should be exposed to the client/UI. The client calls this service as a proxy for an internal microservice, then this service delegates the request to the appropriate service.
 
 Zuul uses a range of different types of filters that enables us to quickly apply functionality to our edge service. These filters help us perform the following functions: 
