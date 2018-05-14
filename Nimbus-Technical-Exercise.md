@@ -74,7 +74,8 @@ Required dependencies in Maven :
 </dependency>
 ```
 
-Example Entity ::
+**Example Entity :**
+```
 @Entity
 public class Person {
  
@@ -99,7 +100,7 @@ public class Person {
     // standard getters and setters
  
 }
-
+```
  Querydsl will generate a query type with the simple name QPerson into the same package as Person. QPerson can be used as a statically typed variable in Querydsl queries as a representative for the Person type.
 
 First – QPerson has a default instance variable which can be accessed as a static field:
